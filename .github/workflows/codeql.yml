@@ -6,7 +6,7 @@ on:
   pull_request:
     branches: [main]
     paths-ignore:
-      - "src/_vendor/**"
+      - "src/kinexon_handball_api/_generated/**"
   schedule:
     - cron: "23 3 * * 1"
   workflow_dispatch:

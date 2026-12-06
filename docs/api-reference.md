@@ -357,4 +357,4 @@ if resp.status_code == 200:
     data = resp.parsed
 ```
 
-All generated modules are under `src/_vendor/kinexon_client/api/`. See that directory for the full list of available endpoints.
+All generated modules are under `src/kinexon_handball_api/_generated/kinexon_client/api/`. See that directory for the full list of available endpoints.

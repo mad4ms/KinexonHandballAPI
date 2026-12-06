@@ -36,7 +36,7 @@ CI runs all three (`ruff`, `mypy`, `pytest`) against Python 3.12 and 3.13 on eve
 
 ## Adding a New Endpoint Wrapper
 
-1. Find the generated function in `src/_vendor/kinexon_client/api/<group>/`.
+1. Find the generated function in `src/kinexon_handball_api/_generated/kinexon_client/api/<group>/`.
    - Group names map to API tag names (e.g., `events`, `players`, `exports`).
    - Function names are verbose: `get_public_v1_teams_by_team_id_players`.
 2. Add a method to `HandballAPI` in [src/kinexon_handball_api/handball.py](../src/kinexon_handball_api/handball.py).
@@ -77,7 +77,7 @@ seasons:
 
 - **Formatter / linter**: Ruff (configured in `pyproject.toml`). Line length 88, target Python 3.12.
 - **Type hints**: Required on all new hand-written code. `mypy` runs in strict mode on `src/kinexon_handball_api/`.
-- **`src/_vendor/`**: Excluded from all linting and type checking. Never edit manually.
+- **`src/kinexon_handball_api/_generated/`**: Excluded from all linting and type checking. Never edit manually.
 
 ## Pull Requests
 

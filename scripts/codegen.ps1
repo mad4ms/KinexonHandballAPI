@@ -7,7 +7,7 @@ $ErrorActionPreference = "Stop"
 $ROOT = Resolve-Path "$PSScriptRoot\..\"
 $GEN_OUT = Join-Path $ROOT "kinexon-client"
 $GEN_PKG = Join-Path $GEN_OUT "kinexon_client"
-$VENDOR_DIR = Join-Path $ROOT "src\_vendor"
+$VENDOR_DIR = Join-Path $ROOT "src\kinexon_handball_api\_generated"
 $TARGET = Join-Path $VENDOR_DIR "kinexon_client"
 
 # Clean previous vendor

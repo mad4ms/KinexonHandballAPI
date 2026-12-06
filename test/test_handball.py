@@ -3,8 +3,8 @@ from pathlib import Path
 
 import httpx
 import pytest
-from kinexon_client import Client
 
+from kinexon_handball_api._generated.kinexon_client import Client
 from kinexon_handball_api.handball import HandballAPI
 
 CSV = b"ts in ms;game time in s;x in m\n1;0;0.5\n2;1;0.6\n"

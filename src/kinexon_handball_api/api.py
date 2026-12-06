@@ -5,7 +5,8 @@ from types import TracebackType
 from typing import Any
 
 import httpx
-from kinexon_client import Client
+
+from kinexon_handball_api._generated.kinexon_client import Client
 
 
 class APIRequestError(Exception):

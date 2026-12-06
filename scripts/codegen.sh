@@ -9,7 +9,7 @@ curl -o openapi/statistics_center.json "https://hbl-cloud.kinexon.com/api-doc/51
 
 # Set variables
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-VENDOR_DIR="$ROOT/src/_vendor"
+VENDOR_DIR="$ROOT/src/kinexon_handball_api/_generated"
 
 # Activate virtual environment
 VENV_PATH="$ROOT/.venv"

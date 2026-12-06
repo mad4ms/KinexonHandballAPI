@@ -16,18 +16,17 @@ repos:
     hooks:
       - id: ruff
         args: ["--fix"]
-        exclude: ^src/_vendor/
+        exclude: ^src/kinexon_handball_api/_generated/
       - id: ruff-format
-        exclude: ^src/_vendor/
+        exclude: ^src/kinexon_handball_api/_generated/
 
   # mypy: static typing
   - repo: https://github.com/pre-commit/mirrors-mypy
     rev: v1.10.0
     hooks:
       - id: mypy
-        exclude: ^src/_vendor/
+        exclude: ^src/kinexon_handball_api/_generated/
         additional_dependencies:
-          - pydantic>=2.6
           - types-PyYAML>=6.0.12.20250915
 
   # Strip notebook outputs

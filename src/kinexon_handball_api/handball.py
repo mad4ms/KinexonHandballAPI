@@ -10,19 +10,23 @@ from pathlib import Path
 from typing import Any, TypeVar, cast
 
 import httpx
-from kinexon_client.api.available_metrics_and_events import (
+
+from kinexon_handball_api._generated.kinexon_client.api.available_metrics_and_events import (  # noqa: E501
     get_public_v1_statistics_list,
 )
-from kinexon_client.api.events import get_public_v1_events_by_event_type_player
-from kinexon_client.api.exports import (
+from kinexon_handball_api._generated.kinexon_client.api.events import (
+    get_public_v1_events_by_event_type_player,
+)
+from kinexon_handball_api._generated.kinexon_client.api.exports import (
     get_public_v1_export_positions_session_by_time_entity_identifier,
 )
-from kinexon_client.api.players import get_public_v1_teams_by_team_id_players
-from kinexon_client.api.sessions_and_phases import (
+from kinexon_handball_api._generated.kinexon_client.api.players import (
+    get_public_v1_teams_by_team_id_players,
+)
+from kinexon_handball_api._generated.kinexon_client.api.sessions_and_phases import (
     get_public_v1_teams_by_team_id_sessions_and_phases,
 )
-from kinexon_client.types import UNSET
-
+from kinexon_handball_api._generated.kinexon_client.types import UNSET
 from kinexon_handball_api.api import KinexonAPI
 from kinexon_handball_api.exports import (
     ExportKind,
