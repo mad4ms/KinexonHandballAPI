@@ -2,8 +2,8 @@ import base64
 
 import httpx
 import pytest
-from kinexon_client import Client
 
+from kinexon_handball_api._generated.kinexon_client import Client
 from kinexon_handball_api.api import APIRequestError, KinexonAPI
 
 

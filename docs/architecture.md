@@ -10,7 +10,7 @@ User Code
     ├──► HandballAPI                      ← hand-written (src/kinexon_handball_api/)
     │        │
     │        ▼
-    │    kinexon_client (generated)       ← auto-generated (src/_vendor/kinexon_client/)
+    │    kinexon_client (generated)       ← auto-generated (src/kinexon_handball_api/_generated/kinexon_client/)
     │        │
     │        ▼
     │    Kinexon Cloud REST API
@@ -18,7 +18,7 @@ User Code
     └──► StatisticsCenterAPI             ← hand-written (src/kinexon_handball_api/)
              │
              ▼
-         statistics_center_client        ← auto-generated (src/_vendor/statistics_center_client/)
+         statistics_center_client        ← auto-generated (src/kinexon_handball_api/_generated/statistics_center_client/)
          (models: Games, LoginSuccess)
              │
              ▼
@@ -42,7 +42,7 @@ src/
 │   ├── statistics_center.py       # StatisticsCenterAPI (JWT + WebSocket)
 │   └── config/
 │       └── teams.yaml             # team IDs keyed by season
-└── _vendor/
+└── kinexon_handball_api/_generated/
     ├── kinexon_client/            # generated from openapi/sports_app.json (do not edit)
     │   ├── api/                   # one module per API endpoint group
     │   │   ├── events/
@@ -65,7 +65,7 @@ src/
         └── errors.py
 ```
 
-The `pyproject.toml` build configuration points `setuptools` at both `src/` and `src/_vendor/` so both `kinexon_handball_api` and `kinexon_client` are installable from a single package.
+The generated clients ship as subpackages of `kinexon_handball_api` (`kinexon_handball_api._generated.*`), so installing the package adds no other top-level names.
 
 ## Class Hierarchy
 
@@ -113,8 +113,8 @@ There are two generated clients, both produced by [`openapi-python-client`](http
 
 | Client | Spec | Package |
 |---|---|---|
-| `kinexon_client` | `openapi/sports_app.json` | `src/_vendor/kinexon_client/` |
-| `statistics_center_client` | `openapi/statistics_center.json` | `src/_vendor/statistics_center_client/` |
+| `kinexon_client` | `openapi/sports_app.json` | `src/kinexon_handball_api/_generated/kinexon_client/` |
+| `statistics_center_client` | `openapi/statistics_center.json` | `src/kinexon_handball_api/_generated/statistics_center_client/` |
 
 The `sports_app.json` spec uses hash-based `operationId` values. `scripts/rename_operation_ids.py` replaces them with readable path-derived names before generation. The `statistics_center.json` spec has self-referential `allOf` schemas which are flattened by a pre-processing step in `codegen.sh`.
 
@@ -141,7 +141,7 @@ seasons:
 
 ## Design Decisions
 
-- **Vendored generated client**: Shipping `kinexon_client` inside `src/_vendor/` avoids versioning conflicts and makes the package self-contained. The tradeoff is that the `_vendor` directory must be kept in sync with the API spec via `scripts/codegen.sh`.
+- **Vendored generated client**: Shipping `kinexon_client` inside `src/kinexon_handball_api/_generated/` avoids versioning conflicts and makes the package self-contained. The tradeoff is that the `_generated` directory must be kept in sync with the API spec via `scripts/codegen.sh`.
 - **`sync_detailed` over `sync`**: Using the detailed variant in the wrapper gives access to HTTP status codes, enabling meaningful error messages instead of silent `None` returns.
 - **Two auth systems**: The main REST API uses a two-step session/cookie + JSON login. The Statistics Center uses a separate JWT flow. These are intentionally kept as separate classes.
 - **Streaming via `make_custom_request`**: The generated client buffers full responses. For large position exports, `download_positions_csv_via_custom` bypasses the generated client and streams via `httpx` with chunk-based iteration.
