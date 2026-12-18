@@ -8,16 +8,138 @@
 # 4. Switch to "Teams" tab
 # 5. Copy IDs next to team names
 # 6. Update this file for new seasons
+#
+# The ids are also in the API: every session's season_schedule_item carries
+# home_team_id and away_team_id, and its description names both teams.
+# The seasons 2020-21 to 2023-24 were read from there on 2026-12-18.
 
 # Current season (2025/26)
 current_season: "2025-26"
 
 seasons:
+  "2020-21":
+    - id: 2
+      name: "HC Erlangen"
+    - id: 3
+      name: "HSG Wetzlar"
+    - id: 4
+      name: "HSG Nordhorn-Lingen"
+    - id: 5
+      name: "TBV Lemgo Lippe"
+    - id: 6
+      name: "MT Melsungen"
+    - id: 7
+      name: "Rhein-Neckar Löwen"
+    - id: 8
+      name: "TSV Hannover-Burgdorf"
+    - id: 9
+      name: "SC DHfK Leipzig"
+    - id: 10
+      name: "HBW Balingen-Weilstetten"
+    - id: 11
+      name: "Frisch Auf! Göppingen"
+    - id: 12
+      name: "SG Flensburg-Handewitt"
+    - id: 13
+      name: "Füchse Berlin"
+    - id: 14
+      name: "Bergischer HC"
+    - id: 16
+      name: "SC Magdeburg"
+    - id: 17
+      name: "TVB Stuttgart"
+    - id: 18
+      name: "THW Kiel"
+    - id: 19
+      name: "TSV GWD Minden"
+    - id: 20
+      name: "TUSEM Essen"
+    - id: 21
+      name: "HSC 2000 Coburg"
+    - id: 22
+      name: "Die Eulen Ludwigshafen"
+
+  "2021-22":
+    - id: 2
+      name: "HC Erlangen"
+    - id: 3
+      name: "HSG Wetzlar"
+    - id: 5
+      name: "TBV Lemgo Lippe"
+    - id: 6
+      name: "MT Melsungen"
+    - id: 7
+      name: "Rhein-Neckar Löwen"
+    - id: 8
+      name: "TSV Hannover-Burgdorf"
+    - id: 9
+      name: "SC DHfK Leipzig"
+    - id: 10
+      name: "HBW Balingen-Weilstetten"
+    - id: 11
+      name: "Frisch Auf! Göppingen"
+    - id: 12
+      name: "SG Flensburg-Handewitt"
+    - id: 13
+      name: "Füchse Berlin"
+    - id: 14
+      name: "Bergischer HC"
+    - id: 16
+      name: "SC Magdeburg"
+    - id: 17
+      name: "TVB Stuttgart"
+    - id: 18
+      name: "THW Kiel"
+    - id: 19
+      name: "TSV GWD Minden"
+    - id: 23
+      name: "HSV Hamburg"
+    - id: 24
+      name: "TuS N-Lübbecke"
+
+  "2022-23":
+    - id: 2
+      name: "HC Erlangen"
+    - id: 3
+      name: "HSG Wetzlar"
+    - id: 5
+      name: "TBV Lemgo Lippe"
+    - id: 6
+      name: "MT Melsungen"
+    - id: 7
+      name: "Rhein-Neckar Löwen"
+    - id: 8
+      name: "TSV Hannover-Burgdorf"
+    - id: 9
+      name: "SC DHfK Leipzig"
+    - id: 11
+      name: "Frisch Auf! Göppingen"
+    - id: 12
+      name: "SG Flensburg-Handewitt"
+    - id: 13
+      name: "Füchse Berlin"
+    - id: 14
+      name: "Bergischer HC"
+    - id: 16
+      name: "SC Magdeburg"
+    - id: 17
+      name: "TVB Stuttgart"
+    - id: 18
+      name: "THW Kiel"
+    - id: 19
+      name: "TSV GWD Minden"
+    - id: 23
+      name: "HSV Hamburg"
+    - id: 31
+      name: "ASV Hamm-Westfalen"
+    - id: 32
+      name: "VfL Gummersbach"
+
   "2023-24":
     - id: 32
       name: "VfL Gummersbach"
-    - id: null
-      name: "TV Bittenfeld"
+    - id: 17
+      name: "TVB Stuttgart"
     - id: 8
       name: "TSV Hannover-Burgdorf"
     - id: 18
@@ -40,7 +162,7 @@ seasons:
       name: "HSV Hamburg"
     - id: 3
       name: "HSG Wetzlar"
-    - id: null
+    - id: 2
       name: "HC Erlangen"
     - id: 10
       name: "HBW Balingen-Weilstetten"
