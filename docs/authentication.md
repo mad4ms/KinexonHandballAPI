@@ -1,8 +1,36 @@
 # Authentication
 
+`KinexonAPI` supports two ways to log in to the main API. `connect()` runs `authenticate()` automatically.
+
+| Given | Login | API key is sent as |
+|---|---|---|
+| no `username_main` and `password_main` | Basic Auth and API key | URL parameter `apiKey` |
+| `username_main` and `password_main` | Basic Auth and web app (two-step) | header `api-key` |
+
+## Main API: Basic Auth and API Key
+
+```python
+api = HandballAPI(
+    base_url="https://hbl-cloud.kinexon.com",
+    username_basic="<USERNAME_KINEXON_SESSION>",
+    password_basic="<PASSWORD_KINEXON_SESSION>",
+    api_key="<API_KEY_KINEXON>",
+)
+```
+
+The API specification describes the key as the URL parameter `apiKey`. Without the login of the web app, the server redirects requests that carry the key only as a header to `/login`.
+
+`authenticate()` checks both with one request to `/public/v1/statistics/list`.
+
+A key in the URL can end up in logs. The wrapper therefore removes it from its error messages and from the request log of `httpx`. `response.request.url` still contains it.
+
+### Rejected Logins
+
+Both ways raise `AuthenticationError`, a subclass of `APIRequestError`. Its `step` says what was rejected: `"basic"`, `"main"` or `"api_key"`.
+
 ## Main API: Two-Step Login
 
-The Kinexon Cloud API uses a non-standard two-step authentication flow. `KinexonAPI.authenticate()` handles this automatically on `connect()`.
+`KinexonAPI.authenticate()` also supports the login of the web app.
 
 ### Step 1 — Session-level Basic Auth
 
@@ -13,7 +41,7 @@ GET https://hbl-cloud.kinexon.com/
 Authorization: Basic <base64(username:password)>
 ```
 
-Accepted status codes: `200`, `204`, or a redirect. Anything else raises `APIRequestError`.
+Accepted status codes: `200`, `204`, or a redirect. Anything else raises `AuthenticationError`.
 
 ### Step 2 — JSON Main Login
 
@@ -35,7 +63,7 @@ A `200` response completes authentication. The session cookie from Step 1 is ret
 
 ### API Key Injection
 
-All subsequent requests include the `api-key` header, which is injected by the `kinexon_client.Client` constructor:
+With the two-step login, all requests include the `api-key` header, which is injected by the `kinexon_client.Client` constructor:
 
 ```python
 Client(
@@ -48,6 +76,8 @@ Client(
 The `API_KEY_KINEXON` value is passed directly. The generated client adds this header to every request automatically.
 
 ### Required Environment Variables
+
+The variables with `MAIN` are only needed for the two-step login.
 
 | Variable | Description |
 |---|---|

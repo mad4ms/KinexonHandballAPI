@@ -14,15 +14,27 @@ api = HandballAPI(
     api_key="<API_KEY_KINEXON>",
     username_basic="<USERNAME_KINEXON_SESSION>",
     password_basic="<PASSWORD_KINEXON_SESSION>",
-    username_main="<USERNAME_KINEXON_MAIN>",
-    password_main="<PASSWORD_KINEXON_MAIN>",
-    endpoint_session="https://hbl-cloud.kinexon.com/",
-    endpoint_main="https://hbl-cloud.kinexon.com/checklogin",
+    # optional, only for the two-step login with the web app:
+    # username_main="<USERNAME_KINEXON_MAIN>",
+    # password_main="<PASSWORD_KINEXON_MAIN>",
     timeout=10.0,           # optional, default 10.0
     verify_ssl=True,        # optional, default True
     connect_on_init=True,   # optional, default True (authenticates immediately)
 )
 ```
+
+See [authentication.md](authentication.md) for the two ways to log in.
+
+Errors, all importable from `kinexon_handball_api`:
+
+| Error | Meaning |
+|---|---|
+| `AuthenticationError` | A login was rejected; `step` is `"basic"`, `"main"` or `"api_key"` |
+| `KinexonHTTPError` | Error status of the server, with `status_code`, `path` and `body` |
+| `ExportError` | A compressed export is not a usable zip file |
+| `EmptyExportError` | A compressed export is empty: the server has no data |
+
+All are subclasses of `APIRequestError`. Calls through the generated client, such as `get_team_players`, raise `UnexpectedStatus` instead of `KinexonHTTPError`.
 
 Use as a context manager to ensure the HTTP client is closed:
 
@@ -172,6 +184,9 @@ and an interrupted download leaves no partial file.
 
 ```python
 api.download_export_to_file("inertial", "3478", "data/3478_inertial.csv", timeout=1800)
+
+# zip file with the CSV inside, checked before it gets its final name
+api.download_export_to_file("positions", "3478", "data/3478.zip", compress_output=True, timeout=1800)
 ```
 
 Kinexon builds an export on request: the first bytes arrive after ~20 s and a
