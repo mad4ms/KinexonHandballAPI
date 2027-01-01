@@ -9,8 +9,6 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, TypeVar, cast
 
-import httpx
-
 from kinexon_handball_api._generated.kinexon_client.api.available_metrics_and_events import (  # noqa: E501
     get_public_v1_statistics_list,
 )
@@ -204,6 +202,7 @@ class HandballAPI(KinexonAPI):
         path: str | Path,
         *,
         update_rate: int = 20,
+        compress_output: bool = False,
         use_local_frame_imu: bool = False,
         players: str | None = None,
         max_bytes: int | None = None,
@@ -213,11 +212,15 @@ class HandballAPI(KinexonAPI):
         """Stream a ``positions`` or ``inertial`` export to ``path``; return bytes.
 
         The file is written as ``<path>.part`` and renamed when complete, so the
-        export is never held in memory.
+        export is never held in memory. With ``compress_output`` the server sends a
+        zip file with the CSV inside (about 25 instead of 160 MB for a game). It is
+        checked before the renaming: ``EmptyExportError`` means that the server has
+        no data, ``ExportError`` that the file is unusable.
         """
         self._require_value("session_id", session_id)
         params = export_params(
             update_rate=update_rate,
+            compress_output=compress_output,
             use_local_frame_imu=use_local_frame_imu,
             players=players,
         )
@@ -251,15 +254,9 @@ class HandballAPI(KinexonAPI):
     # -- JSON endpoints of a session, phase or player ------------------------
 
     def _get_json(self, url: str, params: dict[str, Any] | None = None) -> Any:
-        try:
-            resp = self.make_custom_request(
-                "GET", url, params=params, headers={"Accept": "application/json"}
-            )
-        except httpx.HTTPStatusError as exc:
-            raise RuntimeError(
-                f"{url}: HTTP {exc.response.status_code}: {exc.response.text}"
-            ) from exc
-        return resp.json()
+        return self.make_custom_request(
+            "GET", url, params=params, headers={"Accept": "application/json"}
+        ).json()
 
     def get_events(
         self,

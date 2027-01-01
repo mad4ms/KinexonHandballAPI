@@ -62,7 +62,7 @@ ENDPOINT_KINEXON_MAIN=https://hbl-cloud.kinexon.com/checklogin
 ENDPOINT_KINEXON_API=https://hbl-cloud.kinexon.com
 ```
 
-Note: The two-step authentication requires separate credentials for each step.
+Note: Step 2 is optional. Without `username_main` and `password_main`, the wrapper logs in with the session credentials and the API key only. See [docs/authentication.md](docs/authentication.md).
 
 ## Usage
 

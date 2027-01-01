@@ -65,7 +65,7 @@ uv run mypy src/kinexon_handball_api  # type-check
 
 ## Conventions & Patterns
 
-- **Authentication**: `KinexonAPI` handles the two-step auth automatically. Do not pass generic auth headers manually; the client injects the `api-key`.
+- **Authentication**: `KinexonAPI` logs in automatically, with Basic Auth and API key or with the two-step login. Do not pass auth headers or the key manually; the client adds them. Never put a full request URL into messages or logs, it can contain the key.
 - **Imports**: Import generated classes/functions from `kinexon_handball_api._generated.kinexon_client.*` (main REST) or `kinexon_handball_api._generated.statistics_center_client.*` (Statistics Center). They ship inside the package; nothing is installed as a top-level `kinexon_client`. Consumers catch `kinexon_handball_api.UnexpectedStatus`, not the generated path.
 - **Type Hints**: Use standard Python typing (`list`, `dict`, `Optional`) and attrs models from `kinexon_client.models` or `statistics_center_client.models`.
 - **Config**: Keep configuration (team IDs, seasons) in `config/teams.yaml` via `fetchers.py`. Do not hardcode in logic.

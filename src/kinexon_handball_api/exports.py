@@ -8,14 +8,19 @@ or write straight to disk without holding the file in memory twice.
 
 from __future__ import annotations
 
-import contextlib
 import os
+import zipfile
 from collections.abc import Callable
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Literal
 
-import httpx
 from tqdm import tqdm
+
+from kinexon_handball_api.errors import (
+    EmptyExportError,
+    ExportError,
+    KinexonHTTPError,
+)
 
 if TYPE_CHECKING:
     from kinexon_handball_api.api import KinexonAPI
@@ -81,7 +86,8 @@ def stream_export(  # noqa: PLR0913
     remaining = max_bytes if max_bytes and max_bytes > 0 else None
     written = 0
     try:
-        resp.raise_for_status()
+        if not resp.is_success:
+            raise KinexonHTTPError(resp)
         with tqdm(
             unit="B",
             unit_scale=True,
@@ -99,14 +105,21 @@ def stream_export(  # noqa: PLR0913
                     bar.update(len(chunk))
                 if remaining == 0:
                     break
-    except httpx.HTTPStatusError as exc:
-        text = ""
-        with contextlib.suppress(Exception):
-            text = resp.read().decode(errors="replace")
-        raise RuntimeError(f"HTTP {resp.status_code}: {text}") from exc
     finally:
         resp.close()
     return written
+
+
+def _check_zip(path: Path) -> None:
+    """Raise unless ``path`` is a complete zip file."""
+    if path.stat().st_size == 0:
+        raise EmptyExportError("The server sent an empty export.")
+    if not zipfile.is_zipfile(path):
+        raise ExportError("The export is not a zip file.")
+    with zipfile.ZipFile(path) as archive:
+        damaged = archive.testzip()
+    if damaged:
+        raise ExportError(f"The export is damaged: {damaged}")
 
 
 def stream_export_to_file(
@@ -117,7 +130,10 @@ def stream_export_to_file(
     path: str | Path,
     **options: Any,
 ) -> int:
-    """Stream one export to ``path`` via a ``.part`` file renamed at the end."""
+    """Stream one export to ``path`` via a ``.part`` file renamed at the end.
+
+    A compressed export is a zip file; it is checked before the renaming.
+    """
     target = Path(path)
     partial = target.with_name(target.name + ".part")
     try:
@@ -125,6 +141,8 @@ def stream_export_to_file(
             written = stream_export(
                 api, kind, session_id, params, handle.write, **options
             )
+        if params.get("compressOutput") == "true" and not options.get("max_bytes"):
+            _check_zip(partial)
         os.replace(partial, target)
     finally:
         partial.unlink(missing_ok=True)
